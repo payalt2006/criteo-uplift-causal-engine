@@ -1,0 +1,46 @@
+[project]
+name = "uplift"
+version = "0.1.0"
+description = "Causal uplift modeling and experimentation toolkit on the Criteo Uplift v2.1 dataset"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Payal Tatawat" },
+]
+requires-python = ">=3.12"
+dependencies = [
+    "dowhy>=0.14",
+    "econml>=0.17.1",
+    "lightgbm>=4.7.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "pandas>=3.1.2",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.15.3",
+    "tqdm>=4.70.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
