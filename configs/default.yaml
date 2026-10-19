@@ -1,0 +1,9 @@
+# Default configuration for criteo-uplift-causal-engine
+
+project:
+  name: criteo-uplift-causal-engine
+  seed: 42
+
+compute:
+  # Hard cap on threads across LightGBM / BLAS / OpenMP / Polars
+  max_threads: 8
