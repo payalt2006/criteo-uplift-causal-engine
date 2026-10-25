@@ -1,0 +1,68 @@
+{
+  "row_count": 13979592,
+  "counts_by_arm": {
+    "control": 2096937,
+    "treatment": 11882655
+  },
+  "treatment_share": 0.8500001287591226,
+  "treated_count": 11882655,
+  "control_count": 2096937,
+  "visit_rate_overall": 0.046992000911042324,
+  "visit_rate_by_arm": {
+    "control": 0.03820095691954503,
+    "treatment": 0.048543360048743316
+  },
+  "conversion_rate_overall": 0.002916680257907384,
+  "conversion_rate_by_arm": {
+    "control": 0.0019375880152813366,
+    "treatment": 0.0030894610674129645
+  },
+  "exposure_rate_overall": 0.03063122299992732,
+  "exposure_rate_by_arm": {
+    "control": 0.0,
+    "treatment": 0.036036727482199896
+  },
+  "null_counts": {
+    "f0": 0,
+    "f1": 0,
+    "f2": 0,
+    "f3": 0,
+    "f4": 0,
+    "f5": 0,
+    "f6": 0,
+    "f7": 0,
+    "f8": 0,
+    "f9": 0,
+    "f10": 0,
+    "f11": 0,
+    "treatment": 0,
+    "conversion": 0,
+    "visit": 0,
+    "exposure": 0
+  },
+  "total_nulls": 0,
+  "schema": {
+    "f0": "Float32",
+    "f1": "Float32",
+    "f2": "Float32",
+    "f3": "Float32",
+    "f4": "Float32",
+    "f5": "Float32",
+    "f6": "Float32",
+    "f7": "Float32",
+    "f8": "Float32",
+    "f9": "Float32",
+    "f10": "Float32",
+    "f11": "Float32",
+    "treatment": "Int8",
+    "conversion": "Int8",
+    "visit": "Int8",
+    "exposure": "Int8"
+  },
+  "file_sizes": {
+    "raw_gz_bytes": 311422618,
+    "raw_gz_mb": 297.0,
+    "parquet_bytes": 119065949,
+    "parquet_mb": 113.55
+  }
+}
