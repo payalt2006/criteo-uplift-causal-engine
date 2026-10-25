@@ -1,5 +1,7 @@
 # criteo-uplift-causal-engine
 
+Reproducible uplift-modeling pipeline on the Criteo Uplift Prediction Dataset v2.1 (13,979,592 rows). It ranks users by estimated incremental effect (S/T/X-learners, `CausalForestDML`) rather than by propensity to convert. The models sit inside an experimentation harness with randomization checks, paired bootstrap comparisons, CUPED variance reduction, DoWhy refutations and a budgeted targeting simulation.
+
 ## Dataset Citation & License
 
 - Diemert, E., Betlei, A., Renaudin, C., & Amini, M.-R. (2018). *A Large Scale Benchmark for Uplift Modeling*. Proceedings of the AdKDD & TargetAd Workshop, KDD 2018.
