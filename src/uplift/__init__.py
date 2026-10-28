@@ -1,5 +1,11 @@
 """Causal uplift modeling and experimentation toolkit."""
 
+from uplift.checks import (
+    data_quality_report,
+    propensity_auc_check,
+    srm_test,
+    standardized_mean_differences,
+)
 from uplift.config import apply_thread_limits, load_config
 from uplift.data import (
     FEATURES,
@@ -25,8 +31,12 @@ __all__ = [
     "TREATMENT",
     "apply_thread_limits",
     "csv_to_parquet",
+    "data_quality_report",
     "download",
     "load",
     "load_config",
+    "propensity_auc_check",
+    "srm_test",
+    "standardized_mean_differences",
     "validate_feature_columns",
 ]

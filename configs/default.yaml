@@ -29,3 +29,14 @@ splits:
   train_frac: 0.60
   val_frac: 0.20
   test_frac: 0.20
+
+checks:
+  output_path: "results/validity_checks.json"
+  # True Criteo design ratio is unpublished; ~0.85 is the documented approximate split.
+  expected_treat_share: 0.85
+  srm_alpha: 0.001
+  smd_threshold: 0.1
+  propensity_max_rows: 2000000
+  propensity_cv_folds: 5
+  propensity_n_bootstrap: 500
+  duplicate_sample_rows: 1000000
