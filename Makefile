@@ -1,4 +1,4 @@
-.PHONY: setup data test lint format all
+.PHONY: setup data test lint format checks all
 
 setup:
 	uv sync
@@ -15,4 +15,7 @@ lint:
 format:
 	uv run ruff format .
 
-all: data
+checks:
+	uv run python scripts/02_validity_checks.py
+
+all: data checks
