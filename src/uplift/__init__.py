@@ -20,6 +20,15 @@ from uplift.data import (
     load,
     validate_feature_columns,
 )
+from uplift.evaluation import (
+    auuc,
+    bootstrap_ci,
+    evaluate_model_with_ci,
+    qini_coefficient,
+    qini_curve,
+    uplift_at_k,
+    uplift_curve,
+)
 
 __all__ = [
     "FEATURES",
@@ -30,13 +39,20 @@ __all__ = [
     "SECONDARY_OUTCOME",
     "TREATMENT",
     "apply_thread_limits",
+    "auuc",
+    "bootstrap_ci",
     "csv_to_parquet",
     "data_quality_report",
     "download",
+    "evaluate_model_with_ci",
     "load",
     "load_config",
     "propensity_auc_check",
+    "qini_coefficient",
+    "qini_curve",
     "srm_test",
     "standardized_mean_differences",
+    "uplift_at_k",
+    "uplift_curve",
     "validate_feature_columns",
 ]
