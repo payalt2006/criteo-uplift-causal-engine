@@ -29,6 +29,16 @@ from uplift.evaluation import (
     uplift_at_k,
     uplift_curve,
 )
+from uplift.models import (
+    BaseUpliftModel,
+    CausalForestModel,
+    PropensityScorer,
+    RandomScorer,
+    SLearner,
+    TLearner,
+    XLearner,
+    resolve_lightgbm_params,
+)
 
 __all__ = [
     "FEATURES",
@@ -38,6 +48,13 @@ __all__ = [
     "PRIMARY_OUTCOME",
     "SECONDARY_OUTCOME",
     "TREATMENT",
+    "BaseUpliftModel",
+    "CausalForestModel",
+    "PropensityScorer",
+    "RandomScorer",
+    "SLearner",
+    "TLearner",
+    "XLearner",
     "apply_thread_limits",
     "auuc",
     "bootstrap_ci",
@@ -50,6 +67,7 @@ __all__ = [
     "propensity_auc_check",
     "qini_coefficient",
     "qini_curve",
+    "resolve_lightgbm_params",
     "srm_test",
     "standardized_mean_differences",
     "uplift_at_k",
