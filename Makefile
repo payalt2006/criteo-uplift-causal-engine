@@ -1,4 +1,4 @@
-.PHONY: setup data test lint format checks all
+.PHONY: setup data test lint format checks train models all
 
 setup:
 	uv sync
@@ -18,4 +18,10 @@ format:
 checks:
 	uv run python scripts/02_validity_checks.py
 
-all: data checks
+train:
+	uv run python scripts/03_train_evaluate.py --outcome visit --folds 3
+	uv run python scripts/03_train_evaluate.py --outcome conversion --folds 3
+
+models: train
+
+all: data checks train

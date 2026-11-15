@@ -1,0 +1,1 @@
+train_evaluate: visit full (13,979,592 rows, 3 folds, n_boot=200) 1215.88s (20.26 min); conversion full (13,979,592 rows, 3 folds, n_boot=200) 1943.01s (32.38 min); total 3158.89s (52.65 min)
