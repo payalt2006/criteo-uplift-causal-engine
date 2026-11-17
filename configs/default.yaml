@@ -66,3 +66,22 @@ checks:
   propensity_cv_folds: 5
   propensity_n_bootstrap: 500
   duplicate_sample_rows: 1000000
+
+cuped:
+  outcome: "visit"
+  # Disjoint held-out fraction used strictly to pre-fit the GBDT-CUPED covariate model
+  holdout_frac: 0.20
+  n_reps: 200
+  sample_sizes: [50000, 200000]
+  alpha: 0.05
+  gbdt_params:
+    n_estimators: 200
+    learning_rate: 0.05
+    num_leaves: 63
+    min_child_samples: 500
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    n_jobs: 8
+    random_state: 42
+    verbose: -1
