@@ -7,6 +7,14 @@ from uplift.checks import (
     standardized_mean_differences,
 )
 from uplift.config import apply_thread_limits, load_config
+from uplift.cuped import (
+    cross_fit_gbdt_predictions,
+    diff_in_means,
+    gbdt_cuped,
+    lin_regression,
+    linear_cuped,
+    run_cuped_simulation_study,
+)
 from uplift.data import (
     FEATURES,
     FLAG_COLUMNS,
@@ -58,16 +66,22 @@ __all__ = [
     "apply_thread_limits",
     "auuc",
     "bootstrap_ci",
+    "cross_fit_gbdt_predictions",
     "csv_to_parquet",
     "data_quality_report",
+    "diff_in_means",
     "download",
     "evaluate_model_with_ci",
+    "gbdt_cuped",
+    "lin_regression",
+    "linear_cuped",
     "load",
     "load_config",
     "propensity_auc_check",
     "qini_coefficient",
     "qini_curve",
     "resolve_lightgbm_params",
+    "run_cuped_simulation_study",
     "srm_test",
     "standardized_mean_differences",
     "uplift_at_k",

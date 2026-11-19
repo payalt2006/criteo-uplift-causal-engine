@@ -1,0 +1,273 @@
+{
+  "run_metadata": {
+    "outcome": "visit",
+    "sample_frac": 1.0,
+    "total_rows": 13979592,
+    "prefit_holdout_rows": 2795918,
+    "simulation_pool_rows": 11183674,
+    "full_data_ate": 0.010342403129198284,
+    "n_reps": 200,
+    "sample_sizes": [
+      50000,
+      200000
+    ],
+    "alpha": 0.05,
+    "seed": 42,
+    "max_threads": 8,
+    "gbdt_prefit_time_s": 6.615,
+    "gbdt_predict_pool_time_s": 11.268,
+    "simulation_time_s": 64.063,
+    "total_runtime_s": 87.44
+  },
+  "design_notes": {
+    "no_pre_period_rationale": "Criteo Uplift v2.1 provides no pre-experiment outcome history. Instead, the 12 pre-treatment covariates f0..f11 are used as CUPED/CUPAC adjustment variables (SMD < 0.1 on all features; propensity AUC 0.5097 indicates a small imbalance; a constant e(x) is used as the design propensity). Post-treatment `exposure` is strictly excluded.",
+    "leakage_free_gbdt_cuped": "To avoid per-replication cross-fitting overhead across 200 experiments while maintaining strict zero-leakage guarantees, the LightGBM covariate predictor E[y | X] was pre-fitted once on a disjoint stratified 20% slice of the dataset that the Monte Carlo simulation never draws from.",
+    "gbdt_covariate_corr_with_y": 0.5783194125767247,
+    "gbdt_covariate_r2": 0.33445334296308793
+  },
+  "gbdt_params": {
+    "n_estimators": 200,
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_child_samples": 500,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "n_jobs": 8,
+    "random_state": 42,
+    "verbose": -1,
+    "objective": "regression"
+  },
+  "simulation": {
+    "pool_rows": 11183674,
+    "pool_control_rows": 1677550,
+    "pool_treated_rows": 9506124,
+    "true_ate_target": 0.010342403129198284,
+    "n_reps": 200,
+    "alpha": 0.05,
+    "by_sample_size": {
+      "50000": {
+        "sample_size": 50000,
+        "aa_test": {
+          "diff_in_means": {
+            "n_reps": 200,
+            "mean_estimate": 0.0002587999999999999,
+            "empirical_sd": 0.0016111167075125658,
+            "variance": 2.5956970452261304e-06,
+            "mean_estimated_se": 0.0017148572405231552,
+            "variance_ratio_vs_diff": 1.0,
+            "variance_reduction_pct": 0.0,
+            "implied_sample_size_reduction": 0.0,
+            "implied_sample_size_reduction_pct": 0.0,
+            "ci_coverage": 0.95,
+            "aa_false_positive_rate": 0.05
+          },
+          "linear_cuped": {
+            "n_reps": 200,
+            "mean_estimate": 0.00020081801585053298,
+            "empirical_sd": 0.0014767987900974396,
+            "variance": 2.1809346664332615e-06,
+            "mean_estimated_se": 0.001512108580886451,
+            "variance_ratio_vs_diff": 0.8402115610696256,
+            "variance_reduction_pct": 15.978843893037443,
+            "implied_sample_size_reduction": 0.15978843893037442,
+            "implied_sample_size_reduction_pct": 15.978843893037443,
+            "ci_coverage": 0.945,
+            "aa_false_positive_rate": 0.055
+          },
+          "lin_regression": {
+            "n_reps": 200,
+            "mean_estimate": 0.00019879986701393847,
+            "empirical_sd": 0.001424965121453718,
+            "variance": 2.0305255973596094e-06,
+            "mean_estimated_se": 0.0014821306819423725,
+            "variance_ratio_vs_diff": 0.7822660202561178,
+            "variance_reduction_pct": 21.77339797438822,
+            "implied_sample_size_reduction": 0.2177339797438822,
+            "implied_sample_size_reduction_pct": 21.77339797438822,
+            "ci_coverage": 0.945,
+            "aa_false_positive_rate": 0.055
+          },
+          "gbdt_cuped": {
+            "n_reps": 200,
+            "mean_estimate": 0.00016996679464609043,
+            "empirical_sd": 0.0014134274943245933,
+            "variance": 1.9977772817126984e-06,
+            "mean_estimated_se": 0.0014300586974053161,
+            "variance_ratio_vs_diff": 0.7696496343388399,
+            "variance_reduction_pct": 23.035036566116005,
+            "implied_sample_size_reduction": 0.23035036566116007,
+            "implied_sample_size_reduction_pct": 23.035036566116005,
+            "ci_coverage": 0.965,
+            "aa_false_positive_rate": 0.035
+          }
+        },
+        "ab_test": {
+          "diff_in_means": {
+            "n_reps": 200,
+            "mean_estimate": 0.010493199999999998,
+            "empirical_sd": 0.001783430650297934,
+            "variance": 3.1806248844221114e-06,
+            "mean_estimated_se": 0.0018212783661072265,
+            "variance_ratio_vs_diff": 1.0,
+            "variance_reduction_pct": 0.0,
+            "implied_sample_size_reduction": 0.0,
+            "implied_sample_size_reduction_pct": 0.0,
+            "ci_coverage": 0.945,
+            "ab_power": 1.0
+          },
+          "linear_cuped": {
+            "n_reps": 200,
+            "mean_estimate": 0.008079028860531084,
+            "empirical_sd": 0.0015863279019111846,
+            "variance": 2.516436212381941e-06,
+            "mean_estimated_se": 0.0015913837036418271,
+            "variance_ratio_vs_diff": 0.7911766724541467,
+            "variance_reduction_pct": 20.88233275458533,
+            "implied_sample_size_reduction": 0.2088233275458533,
+            "implied_sample_size_reduction_pct": 20.88233275458533,
+            "ci_coverage": 0.705,
+            "ab_power": 1.0
+          },
+          "lin_regression": {
+            "n_reps": 200,
+            "mean_estimate": 0.007467381609642648,
+            "empirical_sd": 0.001569457815879009,
+            "variance": 2.4631978358237093e-06,
+            "mean_estimated_se": 0.0015524527229148792,
+            "variance_ratio_vs_diff": 0.7744383337651112,
+            "variance_reduction_pct": 22.55616662348888,
+            "implied_sample_size_reduction": 0.22556166623488882,
+            "implied_sample_size_reduction_pct": 22.55616662348888,
+            "ci_coverage": 0.555,
+            "ab_power": 1.0
+          },
+          "gbdt_cuped": {
+            "n_reps": 200,
+            "mean_estimate": 0.0065312647343749594,
+            "empirical_sd": 0.0015127348203183906,
+            "variance": 2.288366636603714e-06,
+            "mean_estimated_se": 0.001498205294233721,
+            "variance_ratio_vs_diff": 0.7194707706059741,
+            "variance_reduction_pct": 28.052922939402592,
+            "implied_sample_size_reduction": 0.2805292293940259,
+            "implied_sample_size_reduction_pct": 28.052922939402592,
+            "ci_coverage": 0.295,
+            "ab_power": 1.0
+          }
+        }
+      },
+      "200000": {
+        "sample_size": 200000,
+        "aa_test": {
+          "diff_in_means": {
+            "n_reps": 200,
+            "mean_estimate": -1.885000000000001e-05,
+            "empirical_sd": 0.0007966551794059783,
+            "variance": 6.346594748743715e-07,
+            "mean_estimated_se": 0.0008569359303905499,
+            "variance_ratio_vs_diff": 1.0,
+            "variance_reduction_pct": 0.0,
+            "implied_sample_size_reduction": 0.0,
+            "implied_sample_size_reduction_pct": 0.0,
+            "ci_coverage": 0.96,
+            "aa_false_positive_rate": 0.04
+          },
+          "linear_cuped": {
+            "n_reps": 200,
+            "mean_estimate": 4.123463035262467e-06,
+            "empirical_sd": 0.0007416804376099095,
+            "variance": 5.500898715332268e-07,
+            "mean_estimated_se": 0.0007558457671683061,
+            "variance_ratio_vs_diff": 0.8667480646091592,
+            "variance_reduction_pct": 13.32519353908408,
+            "implied_sample_size_reduction": 0.1332519353908408,
+            "implied_sample_size_reduction_pct": 13.32519353908408,
+            "ci_coverage": 0.955,
+            "aa_false_positive_rate": 0.045
+          },
+          "lin_regression": {
+            "n_reps": 200,
+            "mean_estimate": 1.729260035553494e-05,
+            "empirical_sd": 0.0007349248449111702,
+            "variance": 5.401145276677075e-07,
+            "mean_estimated_se": 0.0007408660227125547,
+            "variance_ratio_vs_diff": 0.8510304329335369,
+            "variance_reduction_pct": 14.896956706646314,
+            "implied_sample_size_reduction": 0.14896956706646314,
+            "implied_sample_size_reduction_pct": 14.896956706646314,
+            "ci_coverage": 0.965,
+            "aa_false_positive_rate": 0.035
+          },
+          "gbdt_cuped": {
+            "n_reps": 200,
+            "mean_estimate": 2.0917187838134407e-05,
+            "empirical_sd": 0.0007001758360016245,
+            "variance": 4.902462013205738e-07,
+            "mean_estimated_se": 0.0007147437248886503,
+            "variance_ratio_vs_diff": 0.7724554989392008,
+            "variance_reduction_pct": 22.754450106079915,
+            "implied_sample_size_reduction": 0.22754450106079915,
+            "implied_sample_size_reduction_pct": 22.754450106079915,
+            "ci_coverage": 0.96,
+            "aa_false_positive_rate": 0.04
+          }
+        },
+        "ab_test": {
+          "diff_in_means": {
+            "n_reps": 200,
+            "mean_estimate": 0.0103246,
+            "empirical_sd": 0.0008631907852023743,
+            "variance": 7.450983316582915e-07,
+            "mean_estimated_se": 0.0009108189524328738,
+            "variance_ratio_vs_diff": 1.0,
+            "variance_reduction_pct": 0.0,
+            "implied_sample_size_reduction": 0.0,
+            "implied_sample_size_reduction_pct": 0.0,
+            "ci_coverage": 0.96,
+            "ab_power": 1.0
+          },
+          "linear_cuped": {
+            "n_reps": 200,
+            "mean_estimate": 0.007952093277465344,
+            "empirical_sd": 0.0007645981273174163,
+            "variance": 5.846102962972998e-07,
+            "mean_estimated_se": 0.0007962239356862126,
+            "variance_ratio_vs_diff": 0.7846082476069844,
+            "variance_reduction_pct": 21.539175239301557,
+            "implied_sample_size_reduction": 0.21539175239301556,
+            "implied_sample_size_reduction_pct": 21.539175239301557,
+            "ci_coverage": 0.135,
+            "ab_power": 1.0
+          },
+          "lin_regression": {
+            "n_reps": 200,
+            "mean_estimate": 0.007364988343210255,
+            "empirical_sd": 0.000741060049393006,
+            "variance": 5.491699968063645e-07,
+            "mean_estimated_se": 0.000776696798356282,
+            "variance_ratio_vs_diff": 0.7370436538008766,
+            "variance_reduction_pct": 26.295634619912345,
+            "implied_sample_size_reduction": 0.26295634619912345,
+            "implied_sample_size_reduction_pct": 26.295634619912345,
+            "ci_coverage": 0.04,
+            "ab_power": 1.0
+          },
+          "gbdt_cuped": {
+            "n_reps": 200,
+            "mean_estimate": 0.006441343215050601,
+            "empirical_sd": 0.0007153162107780168,
+            "variance": 5.116772814018201e-07,
+            "mean_estimated_se": 0.0007494956609192805,
+            "variance_ratio_vs_diff": 0.6867245028760576,
+            "variance_reduction_pct": 31.327549712394244,
+            "implied_sample_size_reduction": 0.3132754971239424,
+            "implied_sample_size_reduction_pct": 31.327549712394244,
+            "ci_coverage": 0.0,
+            "ab_power": 1.0
+          }
+        }
+      }
+    }
+  }
+}
