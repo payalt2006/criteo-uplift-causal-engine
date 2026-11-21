@@ -67,6 +67,30 @@ checks:
   propensity_n_bootstrap: 500
   duplicate_sample_rows: 1000000
 
+causal_forest:
+  # Stratified train and disjoint holdout sizes (scaled from 200k timing benchmark)
+  train_rows: 2000000
+  holdout_rows: 2000000
+  outcome: "visit"
+  n_estimators: 200
+  min_samples_leaf: 500
+  max_samples: 0.45
+  cv: 2
+  subforest_size: 4
+  discrete_outcome: true
+  propensity_mode: "lightgbm"
+  nuisance_lgb_params:
+    n_estimators: 200
+    learning_rate: 0.05
+    num_leaves: 63
+    min_child_samples: 1000
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    n_jobs: 8
+    random_state: 42
+    verbose: -1
+
 cuped:
   outcome: "visit"
   # Disjoint held-out fraction used strictly to pre-fit the GBDT-CUPED covariate model
