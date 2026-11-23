@@ -1,4 +1,4 @@
-.PHONY: setup data test lint format checks train models cuped all
+.PHONY: setup data test lint format checks train models forest cuped all
 
 setup:
 	uv sync
@@ -24,7 +24,10 @@ train:
 
 models: train
 
+forest:
+	uv run python scripts/04_causal_forest.py --outcome visit
+
 cuped:
 	uv run python scripts/05_cuped_study.py
 
-all: data checks train cuped
+all: data checks train forest cuped
