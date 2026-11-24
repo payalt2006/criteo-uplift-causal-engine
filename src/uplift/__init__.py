@@ -1,5 +1,6 @@
 """Causal uplift modeling and experimentation toolkit."""
 
+from uplift.causal import run_dowhy_analysis
 from uplift.checks import (
     data_quality_report,
     propensity_auc_check,
@@ -82,6 +83,7 @@ __all__ = [
     "qini_curve",
     "resolve_lightgbm_params",
     "run_cuped_simulation_study",
+    "run_dowhy_analysis",
     "srm_test",
     "standardized_mean_differences",
     "uplift_at_k",
