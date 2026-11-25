@@ -109,3 +109,10 @@ cuped:
     n_jobs: 8
     random_state: 42
     verbose: -1
+
+dowhy:
+  outcome: "visit"
+  sample_rows: 1000000
+  num_simulations: 30
+  subset_fraction: 0.8
+  alpha: 0.05
