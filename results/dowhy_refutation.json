@@ -1,0 +1,107 @@
+{
+  "run_metadata": {
+    "outcome": "visit",
+    "total_dataset_rows": 13979592,
+    "sample_rows": 1000000,
+    "sample_frac": 1.0,
+    "stratified_on": "treatment x visit",
+    "num_simulations": 30,
+    "subset_fraction": 0.8,
+    "alpha": 0.05,
+    "seed": 42,
+    "max_threads": 8,
+    "total_runtime_s": 116.026
+  },
+  "row_count": 1000000,
+  "treatment": "treatment",
+  "outcome": "visit",
+  "common_causes": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11"
+  ],
+  "diff_in_means_ate": 0.01034352941176471,
+  "identification": {
+    "estimand_type": "EstimandType.NONPARAMETRIC_ATE",
+    "backdoor_variables": [
+      "f8",
+      "f1",
+      "f2",
+      "f9",
+      "f5",
+      "f6",
+      "f0",
+      "f10",
+      "f3",
+      "f4",
+      "f7",
+      "f11"
+    ],
+    "runtime_s": 0.1293
+  },
+  "estimates": {
+    "backdoor.linear_regression": {
+      "method_name": "backdoor.linear_regression",
+      "ate_estimate": 0.006776073356683662,
+      "runtime_s": 0.932
+    },
+    "backdoor.propensity_score_weighting": {
+      "method_name": "backdoor.propensity_score_weighting",
+      "ate_estimate": 0.007751688458932766,
+      "runtime_s": 2.2866
+    }
+  },
+  "refutations": {
+    "placebo_treatment_refuter": {
+      "refuter": "placebo_treatment_refuter",
+      "target_estimator": "backdoor.linear_regression",
+      "estimated_effect": 0.006776073356683662,
+      "new_effect": -2.6486011971758176e-05,
+      "abs_change": 0.00680255936865542,
+      "rel_change_pct": 100.3908755200478,
+      "p_value": 0.48165699357113734,
+      "is_statistically_significant": false,
+      "num_simulations": 30,
+      "passed": true,
+      "verdict": "PASS: Under placebo (permuted) treatment, estimated effect collapsed from 0.006776 to -0.000026 (0.39% of original magnitude; refuter p=0.4817), confirming no spurious signal.",
+      "runtime_s": 36.9144
+    },
+    "random_common_cause": {
+      "refuter": "random_common_cause",
+      "target_estimator": "backdoor.linear_regression",
+      "estimated_effect": 0.006776073356683662,
+      "new_effect": 0.006775960195265904,
+      "abs_change": 1.1316141775800231e-07,
+      "rel_change_pct": 0.0016700146500979683,
+      "p_value": 0.37027139128997133,
+      "is_statistically_significant": false,
+      "num_simulations": 30,
+      "passed": true,
+      "verdict": "PASS: Adding a random unobserved confounder left the estimate virtually unchanged (0.006776 -> 0.006776, 0.002% shift, p=0.3703).",
+      "runtime_s": 38.6305
+    },
+    "data_subset_refuter": {
+      "refuter": "data_subset_refuter",
+      "target_estimator": "backdoor.linear_regression",
+      "estimated_effect": 0.006776073356683662,
+      "new_effect": 0.006850360630395915,
+      "abs_change": 7.428727371225265e-05,
+      "rel_change_pct": 1.0963174363952022,
+      "p_value": 0.36959565339091405,
+      "is_statistically_significant": false,
+      "num_simulations": 30,
+      "passed": true,
+      "verdict": "PASS: Re-estimating across random data subsets remained consistent with the full sample (0.006776 -> 0.006850, 1.096% shift, p=0.3696).",
+      "runtime_s": 33.6766
+    }
+  }
+}
