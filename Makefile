@@ -1,4 +1,4 @@
-.PHONY: setup data test lint format checks train models forest cuped dowhy causal all
+.PHONY: setup data test lint format checks train models forest cuped dowhy causal policy all
 
 setup:
 	uv sync
@@ -35,4 +35,7 @@ dowhy:
 
 causal: dowhy
 
-all: data checks train forest cuped dowhy
+policy:
+	uv run python scripts/07_policy_simulation.py
+
+all: data checks train forest cuped dowhy policy
