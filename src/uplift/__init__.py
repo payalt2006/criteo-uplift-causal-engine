@@ -48,6 +48,7 @@ from uplift.models import (
     XLearner,
     resolve_lightgbm_params,
 )
+from uplift.policy import evaluate_policy_frontier, simulate_policies_with_sensitivity
 
 __all__ = [
     "FEATURES",
@@ -73,6 +74,7 @@ __all__ = [
     "diff_in_means",
     "download",
     "evaluate_model_with_ci",
+    "evaluate_policy_frontier",
     "gbdt_cuped",
     "lin_regression",
     "linear_cuped",
@@ -84,6 +86,7 @@ __all__ = [
     "resolve_lightgbm_params",
     "run_cuped_simulation_study",
     "run_dowhy_analysis",
+    "simulate_policies_with_sensitivity",
     "srm_test",
     "standardized_mean_differences",
     "uplift_at_k",
