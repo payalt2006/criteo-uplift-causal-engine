@@ -1,4 +1,4 @@
-.PHONY: setup data test lint format checks train models forest cuped dowhy causal policy baseline-check paired-comparisons all
+.PHONY: setup data test lint format checks train models forest cuped dowhy causal policy baseline-check paired-comparisons figures plots all
 
 setup:
 	uv sync
@@ -44,4 +44,9 @@ baseline-check:
 paired-comparisons:
 	uv run python scripts/10_paired_comparisons.py
 
-all: data checks train forest cuped dowhy policy baseline-check paired-comparisons
+figures:
+	uv run python scripts/08_make_figures.py
+
+plots: figures
+
+all: data checks train forest cuped dowhy policy baseline-check paired-comparisons figures
